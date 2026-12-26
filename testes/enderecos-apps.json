@@ -1,0 +1,15 @@
+{
+  "_leia": "Endereços cadastrados no Meta, no Google e no TikTok. Conteúdo conferido no ar em 2026-12-26. Só atualize o sha256 se o Carlos pedir mudança nessas páginas.",
+  "enderecos": [
+    { "url": "/bovireportads", "tipo": "text/html", "sha256": "ed0941edda11a5e9f3d5e35905c8af81d85f984bb9e2b789710109975979b794" },
+    { "url": "/bovireportads-politicas-de-privacidade", "tipo": "text/html", "sha256": "afe578df13bf251f10cf86596434549cf8da947b15820365dadbcc059349290a" },
+    { "url": "/bovireportads-termos-de-servico", "tipo": "text/html", "sha256": "b41b5fb6b18e4d79e128f3094ed697012d01ddd74e15318d395bd76236dc81a0" },
+    { "url": "/bwnlabs", "tipo": "text/html", "sha256": "625cf113d9a0fa0e1c09eeb04cac545599f4b6bdde17e058120c0626f2380631" },
+    { "url": "/bwnlabs-politicas-de-privacidade", "tipo": "text/html", "contem": "id=\"exclusao-de-dados\"", "sha256": "f369903de8860f6875a484fd62690ae972a42db3c394501b79428fdac82f5d8d" },
+    { "url": "/bwnlabs-termos-de-servico", "tipo": "text/html", "sha256": "a4732db8d1371dd94ceeccbfed95563ad5fda222b9cd1c28bbe74b1a2fdaf9ac" },
+    { "url": "/tiktokBZ9pCOY5wet6NF8LzgW63X6ysv5i03LW.txt", "tipo": "text/plain", "sha256": "341dfae04d787f643bf5fee678be8d8bfcb7f1ddd0410e8442a10c9b40ad5864" },
+    { "url": "/tiktokfwnZcX23qZA94lWJn6yKBKn6QKB8FZpb.txt", "tipo": "text/plain", "sha256": "b2d7b640eef958038b5981da2c3e05e434ad0c66acbbbdb1043192e92def772a" },
+    { "url": "/tiktokrMUMZxS20wQnZnuF1HSfKpez2UkQ981V.txt", "tipo": "text/plain", "sha256": "71da6fe95074358e61518f6fb3a01a64d11351c5e1fddabccf86a30b9ea19bcb" }
+  ],
+  "arquivos": ["/bovireportads/style.css", "/bwnlabs/style.css", "/bwnlabs/icon-64.png", "/bwnlabs/icon-128.png", "/bwnlabs/logo-512.png"]
+}
