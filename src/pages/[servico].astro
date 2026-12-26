@@ -1,21 +1,24 @@
 ---
-import { Picture, Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Reel from '../components/Reel.astro';
+import Vitrine from '../components/Vitrine.astro';
+import Conversa from '../components/Conversa.astro';
 import Trabalhos from '../components/Trabalhos.astro';
-import Aprova from '../components/Aprova.astro';
 import Passos from '../components/Passos.astro';
 import Perguntas from '../components/Perguntas.astro';
 import Contato from '../components/Contato.astro';
 import Seta from '../components/Seta.astro';
-import { servicos, site } from '../dados/site';
-import sorriso from '../assets/criativos-sorriso.png';
+import { servicos, site, zap } from '../dados/site';
+import telefone from '../assets/telefone.png';
+import etiquetas from '../assets/etiquetas.png';
 import dez from '../assets/sites-10s.png';
 import permitir from '../assets/agentes-permitir.png';
 export const getStaticPaths = () => servicos.map((s) => ({ params: { servico: s.href.slice(1) }, props: { s } }));
 const { s } = Astro.props;
-const cena = { criativos: { img: sorriso, alt: 'Colagem de papel: uma mulher sorrindo segura uma caixa de leite e um pregador vermelho' }, sites: { img: dez, alt: 'Mão segura um celular com uma página simples, na frente de um 10s gigante' }, agentes: { img: permitir, alt: 'Cadeado de madeira com os botões Permitir e Negar e um cabo vermelho' } }[s.id as string];
+const cena = { trafego: { img: telefone, alt: 'Mão tira do gancho um telefone vermelho. Uma etiqueta diz Cliente e uma anotação diz chamar agora' }, sites: { img: dez, alt: 'Mão segura um celular com uma página simples, na frente de um 10s gigante' }, agentes: { img: permitir, alt: 'Cadeado de madeira com os botões Permitir e Negar e um cabo vermelho' } }[s.id as string];
 const outro = s.tom === 'creme' ? 'ultramar' : 'creme';
+const nome = s.id === 'agentes' ? s.nome.replace('A', 'a') : s.nome.toLowerCase();
+const conversa = zap(`Oi, BWN! Vim pelo site e quero falar sobre ${nome}.`);
 const esquema = [
   { '@context': 'https://schema.org', '@type': 'Service', name: s.seoTitulo, description: s.seoDescricao, serviceType: s.nome, areaServed: 'BR', provider: { '@type': 'ProfessionalService', name: 'BWN', url: site.url }, url: site.url + s.href },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: s.perguntas.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })) },
@@ -25,40 +28,35 @@ const esquema = [
   <section class:list={['abre', s.tom, s.id]} data-tom={s.tom}>
     <div class="miolo">
       <div class="txt"><h1>{s.titulo}</h1><p class="lead">{s.resumo}</p>
-      <div class="acoes"><a class="botao" href="#pedido" data-evento={`cta_${s.id}`}>Contar o que preciso <Seta /></a><a class="botao vazado" href="#recebe">O que eu recebo</a></div></div>
-      <div class="cena">{cena ? <Picture src={cena.img} alt={cena.alt} widths={[480, 720, 1040]} sizes="(max-width: 899px) 100vw, 52vw" formats={['avif', 'webp']} quality={82} loading="eager" fetchpriority="high" /> : <Reel />}</div>
+      <div class="acoes"><a class="botao" href="#pedido" data-evento={`cta_${s.id}`}>Quero contratar <Seta /></a><a class="botao vazado" href={conversa} target="_blank" rel="noopener" data-local="topo">Chamar no WhatsApp</a></div></div>
+      <div class="cena">{cena ? <Picture src={cena.img} alt={cena.alt} widths={[480, 720, 1040]} sizes="(max-width: 899px) 100vw, 52vw" formats={['avif', 'webp']} quality={82} loading="eager" fetchpriority="high" /> : s.id === 'social' ? <Vitrine /> : <Conversa />}</div>
     </div>
   </section>
 
-  <section class:list={['recebe', outro]} data-tom={outro} id="recebe">
+  <section class:list={['frentes', outro]} data-tom={outro} id="frentes">
+    <div class="miolo">
+      <h2>{s.frentesTitulo}</h2>
+      {s.id === 'trafego' && <div class="etiquetas"><Picture src={etiquetas} alt="Um pacote vermelho preso a três etiquetas: Google Ads, Orgânico e Instagram. A anotação pergunta quem trouxe a venda" widths={[480, 760, 1080]} sizes="(max-width: 899px) 100vw, 62vw" formats={['avif', 'webp']} quality={82} /></div>}
+      <ol>{s.frentes.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+    </div>
+  </section>
+
+  {s.id === 'social' && <Trabalhos />}
+  {s.id === 'sites' && (
+    <section class="prova creme" data-tom="creme"><div class="miolo so"><h2>Você está dentro de um exemplo.</h2><div><p class="lead">Este site foi feito aqui: a logo que se desenha, o texto, o caminho até o contato e a programação. Abra no celular, role a página e veja se ela responde na hora. É esse cuidado que vai no seu.</p><a class="botao" href="/">Ver a página inicial <Seta /></a></div></div></section>
+  )}
+
+  <section class="recebe ultramar" data-tom="ultramar" id="recebe">
     <div class="miolo">
       <h2>O que você recebe</h2>
       <ol>{s.recebe.map((r) => <li>{r}</li>)}</ol>
-      <div class="combina"><div><h3>O que a gente precisa de você</h3><ul>{s.precisa.map((r) => <li>{r}</li>)}</ul></div><div><h3>O que não entra</h3><p>{s.fora}</p></div></div>
+      <div class="combina"><div><h3>O que a gente precisa de você</h3><ul>{s.precisa.map((r) => <li>{r}</li>)}</ul></div><div><h3>Combinado não sai caro</h3><p>{s.fora}</p></div></div>
     </div>
   </section>
 
-  {s.id === 'criativos' && <Trabalhos />}
-  {s.id === 'videos' && (
-    <section class="prova ultramar" data-tom="ultramar"><div class="miolo so"><h2>Veja os vídeos da própria BWN.</h2><div><p class="lead">Os Reels do nosso Instagram passam pelo mesmo caminho: roteiro, corte, legenda, animação e revisão. Assista e julgue por eles.</p><a class="botao" href={site.instagram} target="_blank" rel="noopener" data-evento="instagram">Ver no Instagram <Seta /></a></div></div></section>
-  )}
-  {s.id === 'sites' && (
-    <section class="prova creme" data-tom="creme"><div class="miolo so"><h2>Você está dentro de um exemplo.</h2><div><p class="lead">Este site foi feito aqui: a logo que se desenha, o texto, o desenho e a programação. Abra no celular, role a página e veja se ela responde na hora. É esse cuidado que vai no seu.</p><a class="botao" href="/" >Ver a página inicial <Seta /></a></div></div></section>
-  )}
-  {s.id === 'agentes' && (
-    <section class="prova ultramar" data-tom="ultramar"><div class="miolo so"><h2>A gente usa o que ensina.</h2><div><p class="lead">O BoviReportAds é um aplicativo da BWN. Nele, a IA lê as campanhas de anúncio e escreve uma proposta. Nada muda na conta até uma pessoa aprovar, e tudo fica registrado.</p><a class="botao" href="/bovireportads">Conhecer o BoviReportAds <Seta /></a></div></div></section>
-  )}
-
-  {s.id === 'criativos' || s.id === 'sites' ? <Aprova /> : null}
   <Passos />
-  {s.id === 'agentes' && (
-    <section class="chave ultramar" data-tom="ultramar"><div class="miolo so"><h2>Comece só com leitura.</h2><p class="lead">Primeiro o agente consulta e sugere. Só depois, com o time confiando no resultado, ele ganha permissão para alterar uma coisa de cada vez. Se a tarefa não compensar, a gente diz.</p></div></section>
-  )}
-  {s.id === 'videos' && (
-    <section class="chave ultramar" data-tom="ultramar"><div class="miolo so"><h2>Cena criada não finge ser real.</h2><p class="lead">A IA ajuda a mostrar uma ideia, um cenário ou um movimento. Depoimento, resultado e bastidor, só de verdade.</p></div></section>
-  )}
-  <section class="duvidas creme" data-tom="creme"><div class="miolo"><Perguntas itens={s.perguntas} titulo="Antes de chamar" /></div></section>
-  <Contato marcado={s.id} titulo={`Vamos falar de ${s.nome.charAt(0).toLowerCase() + s.nome.slice(1)}?`} />
+  <section class="duvidas creme" data-tom="creme"><div class="miolo"><Perguntas itens={s.perguntas} titulo="Antes de contratar" /></div></section>
+  <Contato marcado={s.id} titulo={`Vamos falar de ${nome}?`} />
 </Base>
 <style>
   section { overflow: clip; }
@@ -66,7 +64,6 @@ const esquema = [
   h1 { font-size: clamp(2.6rem, 6vw, 6.8rem); }
   .abre .lead { margin: 26px 0 32px; max-width: 29em; }
   .cena { margin-inline: calc(-1 * var(--lado)); } .cena :global(img) { width: 100%; }
-  .videos .cena { padding-block: 20px 30px; }
   .recebe { padding-block: var(--ar); }
   .recebe ol { margin-top: clamp(32px, 5vw, 80px); }
   .recebe ol li { font-size: clamp(1.6rem, 3.7vw, 4rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.05; padding: .5em 0; border-top: 2px solid; max-width: none; }
@@ -74,13 +71,16 @@ const esquema = [
   .combina { display: grid; gap: 44px 5vw; margin-top: clamp(48px, 6vw, 96px); }
   .combina h3 { font-size: clamp(1.4rem, 2vw, 2rem); margin-bottom: 16px; }
   .combina li { padding: 4px 0; } .combina p { max-width: 30em; }
-  .prova, .chave { padding-block: var(--ar); }
+  .frentes { padding-block: var(--ar); } .frentes h2 { max-width: 7.2em; position: relative; z-index: 1; } .frentes ol { display: grid; gap: 36px 4vw; margin-top: clamp(40px, 6vw, 96px); } .frentes li { border-top: 2px solid; padding-top: 22px; } .frentes li p { margin-top: 12px; max-width: 26em; font-size: 1.125rem; }
+  .etiquetas { margin: 32px calc(-1 * var(--lado)) 0; } .etiquetas :global(img) { width: 100%; }
+  .prova { padding-block: var(--ar); }
   .so { display: grid; gap: 28px 5vw; } .so .botao { margin-top: 32px; }
   .duvidas { padding-block: var(--ar); } :global(.passos) + .duvidas { padding-top: 0; }
   @media (max-width: 599px) { .abre .botao, .so .botao { width: 100%; } }
   @media (min-width: 900px) {
     .abre .miolo { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); min-height: 100svh; padding-top: 100px; }
-    .cena { margin-left: 0; } .criativos .cena, .videos .cena { margin-right: 0; }
+    .cena { margin-left: 0; } .social .cena, .comunidade .cena { margin-right: 0; }
+    .frentes ol { grid-template-columns: repeat(3, 1fr); } .etiquetas { width: 56%; margin: -13vw 0 0 auto; }
     .combina { grid-template-columns: 1fr 1fr; } .so { grid-template-columns: 6fr 5fr; align-items: end; }
   }
 </style>

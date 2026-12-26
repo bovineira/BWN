@@ -3,17 +3,17 @@ import type { ImageMetadata } from 'astro';
 import { Picture } from 'astro:assets';
 import type { Servico } from '../dados/site';
 import Seta from './Seta.astro';
-interface Props { s: Servico; img?: ImageMetadata; alt?: string; frase: string; borda?: boolean }
-const { s, img, alt = '', frase, borda } = Astro.props;
+interface Props { s: Servico; img?: ImageMetadata; alt?: string; borda?: boolean }
+const { s, img, alt = '', borda } = Astro.props;
 ---
 <i data-tom={s.tom} aria-hidden="true"></i>
 <section class:list={['painel', s.tom, borda && 'borda']} id={s.id}>
   <div class="miolo">
     <div class="texto">
       <h2>{s.nome}</h2>
-      <p class="frase">{frase}</p>
-      <ul>{s.recebe.slice(0, 3).map((r) => <li>{r}</li>)}</ul>
-      <a class="botao" href={s.href} data-evento={`servico_${s.id}`}>Ver {s.nome.charAt(0).toLowerCase() + s.nome.slice(1)} <Seta /></a>
+      <p class="frase">{s.frase}</p>
+      <ul>{s.lista.map((r) => <li>{r}</li>)}</ul>
+      <a class="botao" href={s.href} data-evento={`servico_${s.id}`}>{s.botao} <Seta /></a>
     </div>
     <div class:list={['cena', !img && 'inteira']}><slot>{img && <Picture src={img} alt={alt} widths={[480, 720, 1040]} sizes="(max-width: 899px) 100vw, 56vw" formats={['avif', 'webp']} quality={82} />}</slot></div>
   </div>
@@ -22,7 +22,7 @@ const { s, img, alt = '', frase, borda } = Astro.props;
   i { display: block; height: 0; position: relative; top: calc(-1 * clamp(24px, 3vw, 48px)); }
   .painel { overflow: clip; border-radius: clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px) 0 0; margin-top: calc(-1 * clamp(24px, 3vw, 48px)); }
   .miolo { display: grid; gap: 20px; padding-block: clamp(64px, 9vw, 120px) 72px; align-items: center; }
-  h2 { font-size: var(--t-gigante); line-height: .86; letter-spacing: -.06em; position: relative; z-index: 1; }
+  h2 { font-size: clamp(3rem, 7.8vw, 9rem); line-height: .86; letter-spacing: -.06em; position: relative; z-index: 1; }
   .frase { font-size: var(--t-lead); line-height: 1.42; margin: 1.5em 0 1.2em; max-width: 27em; }
   ul { margin-bottom: 32px; max-width: 34em; }
   li { padding: 13px 0; border-top: 2px solid currentColor; font-weight: 500; }

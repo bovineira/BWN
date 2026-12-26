@@ -10,7 +10,7 @@ const { titulo, descricao, foraDaBusca, enxuto, semMoldura, esquema } = Astro.pr
 const caminho = Astro.url.pathname.replace(/(.)\/$/, '$1');
 const canonico = new URL(caminho, site.url).href;
 const cheio = caminho === '/' ? titulo : `${titulo} | BWN`;
-const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'BWN', url: site.url, logo: `${site.url}/marca/bwn-perfil.png`, image: `${site.url}/marca/compartilhar.jpg`, description: 'IA aplicada ao marketing: criativos, vídeos, sites e agentes de IA para pequenas e médias empresas.', address: { '@type': 'PostalAddress', addressLocality: 'Salvador', addressRegion: 'BA', addressCountry: 'BR' }, areaServed: 'BR', sameAs: [site.instagram], knowsAbout: servicos.map((s) => s.nome) };
+const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'BWN', url: site.url, logo: `${site.url}/marca/bwn-perfil.png`, image: `${site.url}/marca/compartilhar.jpg`, description: 'Agência de marketing: tráfego pago, social media, comunidade, sites com funil de conversão e agentes de IA.', address: { '@type': 'PostalAddress', addressLocality: 'Salvador', addressRegion: 'BA', addressCountry: 'BR' }, areaServed: 'BR', sameAs: [site.instagram], knowsAbout: servicos.map((s) => s.nome) };
 ---
 <!doctype html>
 <html lang="pt-BR">

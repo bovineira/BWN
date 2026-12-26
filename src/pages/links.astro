@@ -2,14 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Seta from '../components/Seta.astro';
-import { zap, site } from '../dados/site';
-const ensina = [['Aulas curtas da BWN', '/aprender'], ['O que é MCP', '/aprender#mcp'], ['Antes de construir um agente', '/aprender#antes-de-agentes']];
-const faz = [['Contar o que preciso', '/contato'], ['Criativos com IA', '/criativos-com-ia'], ['Vídeos com IA', '/videos-com-ia'], ['Criação de sites', '/criacao-de-sites'], ['Agentes de IA', '/agentes-de-ia']];
+import { servicos, site, zapGeral } from '../dados/site';
 ---
-<Base titulo="Links" descricao="Aprenda com a BWN ou peça para a gente fazer." foraDaBusca semMoldura>
+<Base titulo="Links" descricao="Contrate a BWN: tráfego pago, social media, comunidade, sites e agentes de IA." foraDaBusca semMoldura>
   <div class="pag">
-    <section class="ultramar" data-tom="ultramar"><div class="dentro"><a href="/" class="logo-link" aria-label="BWN, página inicial"><Logo desenha /></a><h1>Quero aprender</h1><nav aria-label="Aprender">{ensina.map(([t, h]) => <a href={h} data-evento="bio_aprender"><span>{t}</span><Seta /></a>)}</nav></div></section>
-    <section class="creme" data-tom="creme"><div class="dentro"><h2>Quero que façam</h2><nav aria-label="Contratar">{faz.map(([t, h]) => <a href={h} data-evento="bio_fazer"><span>{t}</span><Seta /></a>)}</nav><p><a class="risco" href={zap('Oi, BWN! Vim pelo Instagram.')} target="_blank" rel="noopener" data-local="bio">Chamar no WhatsApp</a><a class="risco" href="/privacidade">Privacidade</a></p></div></section>
+    <section class="ultramar" data-tom="ultramar"><div class="dentro"><a href="/" class="logo-link" aria-label="BWN, página inicial"><Logo desenha /></a><h1>A gente toca o seu marketing.</h1><div class="acoes"><a class="botao" href={zapGeral} target="_blank" rel="noopener" data-local="bio">Chamar no WhatsApp <Seta /></a><a class="botao vazado" href="/contato" data-evento="bio_formulario">Contar o que preciso</a></div></div></section>
+    <section class="creme" data-tom="creme"><div class="dentro"><h2>O que a gente faz</h2><nav aria-label="Serviços">{servicos.map((s) => <a href={s.href} data-evento="bio_servico"><span>{s.nome}</span><Seta /></a>)}</nav><p><a class="risco" href="/">Conhecer a BWN</a><a class="risco" href={site.instagram} target="_blank" rel="noopener">Instagram</a><a class="risco" href="/privacidade">Privacidade</a></p></div></section>
   </div>
 </Base>
 <style>
@@ -17,5 +15,6 @@ const faz = [['Contar o que preciso', '/contato'], ['Criativos com IA', '/criati
   .logo-link { display: block; width: 210px; margin-bottom: 30px; } h1, h2 { font-size: clamp(2.3rem, 10vw, 3.6rem); margin-bottom: 18px; }
   nav a { display: flex; justify-content: space-between; align-items: center; min-height: 60px; font-weight: 600; font-size: 1.2rem; border-top: 2px solid; text-decoration: none; } nav a:last-child { border-bottom: 2px solid; } nav a :global(svg) { width: 28px; transition: transform var(--medio) var(--sai); } nav a:hover :global(svg), nav a:active :global(svg) { transform: translateX(6px); }
   p { display: flex; gap: 12px 28px; flex-wrap: wrap; margin-top: 24px; } p a { padding-block: 11px 6px; }
+  @media (max-width: 599px) { .botao { width: 100%; } }
   @media (min-width: 900px) { .pag { grid-template-columns: 1fr 1fr; } }
 </style>

@@ -1,96 +1,65 @@
 ---
-import { Picture, Image } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Tempo from '../components/Tempo.astro';
 import Painel from '../components/Painel.astro';
-import Reel from '../components/Reel.astro';
+import Conversa from '../components/Conversa.astro';
+import Vitrine from '../components/Vitrine.astro';
 import Passos from '../components/Passos.astro';
 import Aprova from '../components/Aprova.astro';
 import Trabalhos from '../components/Trabalhos.astro';
 import Perguntas from '../components/Perguntas.astro';
 import Contato from '../components/Contato.astro';
 import Seta from '../components/Seta.astro';
-import { servicos, site } from '../dados/site';
-import deNovo from '../assets/de-novo.png';
-import sorriso from '../assets/criativos-sorriso.png';
+import { servicos, zapCarlos } from '../dados/site';
+import telefone from '../assets/telefone.png';
 import dez from '../assets/sites-10s.png';
 import permitir from '../assets/agentes-permitir.png';
 import carlos from '../assets/carlos.jpg';
-const [criativos, videos, sites, agentes] = servicos;
+const [trafego, social, comunidade, sites, agentes] = servicos;
 const perguntas = [
-  { p: 'Preciso entender de IA para contratar?', r: 'Não. Você explica o seu negócio e a gente cuida da ferramenta. Se quiser entender o que foi feito, a gente mostra.' },
+  { p: 'Preciso contratar tudo de uma vez?', r: 'Não. Dá para começar pelo que mais trava hoje e somar o resto depois. Na conversa, a gente diz por onde faz sentido começar.' },
+  { p: 'Quanto custa?', r: 'Depende do que a sua empresa precisa. A gente conversa, manda uma proposta por escrito com o que entra, prazo e valor, e só começa depois do seu ok.' },
+  { p: 'A verba dos anúncios está incluída?', r: 'Não. Ela é paga por você direto ao Google e à Meta, na sua conta. Assim fica claro o que é verba e o que é serviço.' },
+  { p: 'Vocês garantem resultado?', r: 'Não, e desconfie de quem garante. A gente combina o que vai ser medido, mostra os números como eles são e ajusta com base neles.' },
   { p: 'Vocês atendem fora de Salvador?', r: 'Sim. A BWN é de Salvador e trabalha a distância com empresas de todo o Brasil.' },
-  { p: 'Quanto custa?', r: 'Depende do que você precisa. A gente conversa, manda uma proposta por escrito com valor e prazo, e só começa depois do seu ok.' },
-  { p: 'Vou depender de vocês para sempre?', r: 'Não. Os arquivos e as contas ficam no seu nome. E como a BWN ensina o que faz, você pode tocar sozinho quando quiser.' },
 ];
 ---
-<Base titulo="BWN: IA aplicada ao marketing para pequenas e médias empresas" descricao="Criativos, vídeos, sites e agentes de IA. A gente ensina de graça no Instagram. Se faltar tempo, a gente faz.">
+<Base titulo="BWN: agência de marketing em Salvador, para todo o Brasil" descricao="Tráfego pago com rastreamento, social media, comunidade e sites com funil de conversão. Você toca a empresa. A gente toca o marketing.">
   <Hero />
   <Tempo />
-
-  <section class="denovo ultramar" data-tom="ultramar">
-    <div class="miolo">
-      <div class="txt"><h2>O tempo some no que se repete.</h2><p class="lead">Exportar a planilha. Copiar a resposta. Colar no outro sistema. Refazer a arte para mais um formato. É esse pedaço que a IA tira da sua mão.</p></div>
-      <div class="cena"><Picture src={deNovo} alt="Letras gigantes formam De novo, cercadas de trabalhadores em miniatura que exportam, copiam e colam papéis" widths={[480, 760, 1060]} sizes="(max-width: 899px) 100vw, 58vw" formats={['avif', 'webp']} quality={82} /></div>
-    </div>
-  </section>
-
-  <div class="pilha">
-    <Painel s={criativos} img={sorriso} alt="Colagem de papel: uma mulher sorrindo segura uma caixa de leite e um pregador vermelho" frase="Imagem que faz a pessoa parar de rolar, com uma ideia por trás e o seu produto de verdade na cena." />
-    <Painel s={videos} frase="Reels, anúncios e animações, do roteiro ao arquivo final. Este aqui é um trecho de um Reel da BWN."><Reel /></Painel>
-    <Painel s={sites} img={dez} alt="Mão segura um celular com uma página simples, na frente de um 10s gigante" borda frase="Muita gente decide se fica ou sai nos primeiros dez segundos. A primeira tela precisa dizer o que é, para quem e o próximo passo." />
-    <Painel s={agentes} img={permitir} alt="Cadeado de madeira com os botões Permitir e Negar, dois trabalhadores em miniatura e um cabo vermelho" borda frase="Um agente responde, organiza e avisa. Você define o que ele pode ler, o que pode mudar e quem aprova." />
+  <div class="pilha" id="servicos">
+    <Painel s={trafego} img={telefone} alt="Mão tira do gancho um telefone vermelho. Uma etiqueta diz Cliente e uma anotação diz chamar agora" borda />
+    <Painel s={social}><Vitrine /></Painel>
+    <Painel s={comunidade}><Conversa /></Painel>
+    <Painel s={sites} img={dez} alt="Mão segura um celular com uma página simples, na frente de um 10s gigante" borda />
+    <Painel s={agentes} img={permitir} alt="Cadeado de madeira com os botões Permitir e Negar, dois trabalhadores em miniatura e um cabo vermelho" borda />
   </div>
-
   <div class="depois">
     <Passos />
     <Aprova />
-    <Trabalhos>
-      <div class="miolo apps">
-        <h3>Quando a ferramenta não existe, a gente constrói.</h3>
-        <a href="/bwnlabs"><b>BWN Labs</b><span>Publica e agenda o mesmo vídeo em várias redes de uma vez.</span><Seta /></a>
-        <a href="/bovireportads"><b>BoviReportAds</b><span>Deixa a IA ler as campanhas de anúncio e só muda algo depois de aprovado.</span><Seta /></a>
-      </div>
-    </Trabalhos>
-
-    <section class="ensina ultramar" data-tom="ultramar">
+    <Trabalhos />
+    <section class="carlos ultramar" data-tom="ultramar">
       <div class="miolo">
         <div class="retrato"><Image src={carlos} alt="Carlos, da BWN, de óculos e camiseta azul com a logo da marca" widths={[420, 720, 1080]} sizes="(max-width: 899px) 100vw, 44vw" quality={80} /></div>
-        <div class="txt"><h2>Tem tempo? Aprenda com a gente.</h2><p class="lead">O Carlos e a equipe mostram no Instagram como a BWN usa IA no marketing: o que funciona, o que dá errado e o que ainda precisa de gente. Sem cadastro para ver.</p>
-        <div class="acoes"><a class="botao" href="/aprender" data-evento="cta_aprender">Ver conteúdos <Seta /></a><a class="botao vazado" href={site.instagram} target="_blank" rel="noopener" data-evento="instagram">Abrir o Instagram</a></div></div>
+        <div class="txt"><h2>Vamos falar do seu marketing?</h2><p class="lead">Eu sou o Carlos, da BWN. Me conta o que você vende e o que está travando. Eu te digo por onde começar, com franqueza, antes de qualquer proposta.</p>
+        <div class="acoes"><a class="botao" href={zapCarlos} target="_blank" rel="noopener" data-local="carlos">Chamar no WhatsApp <Seta /></a><a class="botao vazado" href="#pedido" data-evento="cta_formulario">Prefiro o formulário</a></div></div>
       </div>
     </section>
-
-    <section class="creme duvidas" data-tom="creme"><div class="miolo"><Perguntas itens={perguntas} /></div></section>
+    <section class="creme duvidas" data-tom="creme" id="duvidas"><div class="miolo"><Perguntas itens={perguntas} /></div></section>
     <Contato />
   </div>
 </Base>
 <style>
-  .denovo { overflow: clip; padding-bottom: clamp(24px, 3vw, 48px); }
-  .denovo .miolo { display: grid; gap: 24px 4vw; align-items: center; padding-block: var(--ar); }
-  .denovo .lead { margin-top: 28px; }
-  .denovo .cena { margin-inline: calc(-1 * var(--lado)); -webkit-mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent); }
-  .cena :global(img) { width: 100%; }
   .depois { position: relative; z-index: 1; }
   .depois > :global(.passos) { border-radius: clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px) 0 0; margin-top: calc(-1 * clamp(24px, 3vw, 48px)); }
   .pilha { position: relative; }
-  .apps { margin-top: clamp(64px, 8vw, 120px); }
-  .apps h3 { max-width: 14em; margin-bottom: 32px; font-size: clamp(2rem, 3.6vw, 3.6rem); }
-  .apps a { display: grid; grid-template-columns: 1fr 34px; gap: 6px 20px; align-items: center; padding: 24px 0; border-top: 2px solid; text-decoration: none; transition: padding var(--medio) var(--sai); }
-  .apps a:last-child { border-bottom: 2px solid; }
-  .apps b { font-size: clamp(1.5rem, 2.2vw, 2.2rem); letter-spacing: -.035em; line-height: 1.1; }
-  .apps span { grid-row: 2; } .apps a :global(svg) { width: 34px; transition: transform var(--medio) var(--sai); }
-  @media (hover: hover) { .apps a:hover { padding-left: 18px; } .apps a:hover :global(svg) { transform: translateX(6px); } }
-  .ensina { overflow: clip; }
-  .ensina .miolo { display: grid; gap: 36px 5vw; }
+  .carlos { overflow: clip; }
+  .carlos .miolo { display: grid; gap: 36px 5vw; }
   .retrato { margin-inline: calc(-1 * var(--lado)); } .retrato :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; }
-  .ensina .txt { padding-bottom: var(--ar); } .ensina .lead { margin: 28px 0 36px; }
+  .txt { padding-bottom: var(--ar); } .txt .lead { margin: 28px 0 36px; }
   .duvidas { padding-block: var(--ar); }
-  @media (max-width: 599px) { .ensina .botao { flex: 1 1 100%; } }
-  @media (min-width: 900px) {
-    .denovo .miolo { grid-template-columns: 5fr 7fr; } .denovo .cena { margin-left: 0; }
-    .ensina .miolo { grid-template-columns: 5fr 6fr; align-items: center; } .retrato { margin-right: 0; } .retrato :global(img) { height: 100%; min-height: 86svh; } .ensina .txt { padding-block: var(--ar); }
-    .apps a { grid-template-columns: 4fr 7fr 34px; } .apps span { grid-row: auto; }
-  }
+  @media (max-width: 599px) { .carlos .botao { flex: 1 1 100%; } }
+  @media (min-width: 900px) { .carlos .miolo { grid-template-columns: 5fr 6fr; align-items: center; } .retrato { margin-right: 0; } .retrato :global(img) { height: 100%; min-height: 86svh; } .txt { padding-block: var(--ar); } }
 </style>

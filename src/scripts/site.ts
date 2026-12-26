@@ -53,6 +53,20 @@ $$('.painel').forEach((p) => p.addEventListener('focusin', (e) => {
   const marca = p.previousElementSibling as HTMLElement;
   scrollTo({ top: marca.getBoundingClientRect().top + scrollY, behavior: 'instant' });
 }));
+// aviso de cookies: se cobrir o que está em foco, passa para o alto da tela
+const aviso = $('[data-aviso]');
+if (aviso) {
+  const desvia = () => {
+    const f = document.activeElement;
+    if (aviso.hidden || !f || aviso.contains(f)) return;
+    const q = f.getBoundingClientRect(), a = aviso.offsetHeight + 24, lado = q.left < aviso.getBoundingClientRect().right;
+    const foca = f !== document.body && f.matches(':focus-visible');
+    aviso.classList.toggle('no-alto', foca && lado && q.bottom > innerHeight - a && q.top < innerHeight && q.top >= a);
+  };
+  document.addEventListener('focusin', () => requestAnimationFrame(desvia));
+  addEventListener('scrollend', desvia);
+  new MutationObserver(desvia).observe(aviso, { attributes: true, attributeFilter: ['hidden'] });
+}
 fios(anima);
 
 /* vídeos: só tocam na tela, com botão de pausa */
@@ -86,7 +100,7 @@ if (tempo) {
   const opcoes = $$('[data-resposta]', casa);
   let mexeu = false;
   const muda = () => {
-    const h = +tempo.value, qual = h === 0 ? 'faz' : h < 4 ? 'meio' : 'ensina';
+    const h = +tempo.value, qual = h === 0 ? 'faz' : h < 4 ? 'meio' : 'sobra';
     num.textContent = String(h); uni.textContent = h === 1 ? 'hora por semana' : 'horas por semana';
     tempo.style.setProperty('--p', String(h / +tempo.max));
     tempo.setAttribute('aria-valuetext', `${h} ${uni.textContent}`);

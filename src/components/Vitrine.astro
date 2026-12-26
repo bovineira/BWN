@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import Reel from './Reel.astro';
+import a from '../assets/posts/nota-lead-validade-01.png';
+import b from '../assets/posts/fundamentos-v2-01.png';
+---
+<div class="vitrine">
+  <div class="post um"><Image src={a} alt="Post da BWN: colagem de uma mulher com pregador no nariz e uma caixa de leite" widths={[260, 420, 640]} sizes="(max-width: 899px) 52vw, 22vw" quality={80} /></div>
+  <div class="post dois"><Image src={b} alt="Post da BWN: escada de blocos de madeira" widths={[260, 420, 640]} sizes="(max-width: 899px) 52vw, 22vw" quality={80} /></div>
+  <Reel />
+</div>
+<style>
+  .vitrine { position: relative; padding: 40px 0; display: grid; }
+  .vitrine > :global(.reel) { grid-area: 1/1; z-index: 2; transform: rotate(2deg); }
+  .post { position: absolute; top: 50%; width: min(48vw, 270px); border-radius: 18px; overflow: hidden; box-shadow: 0 40px 50px -24px rgb(1 2 50 / .5); }
+  .post :global(img) { width: 100%; }
+  .um { left: 1%; transform: translateY(-62%) rotate(-9deg); } .dois { right: 1%; transform: translateY(-36%) rotate(8deg); }
+  @media (max-width: 899px) { .vitrine > :global(.reel) { width: 52vw; min-width: 0; border-width: 6px; border-radius: 26px; } .post { width: 50vw; } }
+  @media (min-width: 900px) { .post { width: 45%; } .um { left: 0; } .dois { right: 0; } .vitrine > :global(.reel) { width: min(23vw, 40svh, 380px); } }
+</style>

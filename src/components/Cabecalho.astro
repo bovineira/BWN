@@ -4,7 +4,7 @@ import Seta from './Seta.astro';
 import { servicos } from '../dados/site';
 interface Props { enxuto?: boolean }
 const { enxuto } = Astro.props;
-const links = [...servicos.map((s) => ({ href: s.href, nome: s.nome })), { href: '/aprender', nome: 'Aprender' }];
+const links = [...servicos.map((s) => ({ href: s.href, nome: s.menu }))];
 const aqui = Astro.url.pathname.replace(/\/$/, '');
 ---
 <header class="cabeca" data-cabeca>
@@ -26,7 +26,7 @@ const aqui = Astro.url.pathname.replace(/\/$/, '');
     <nav aria-label="Menu completo">
       {[...links, { href: '/contato', nome: 'Contato' }].map((l, i) => <a href={l.href} style={`--i:${i}`} aria-current={aqui === l.href ? 'page' : undefined}><span>{l.nome}</span><Seta /></a>)}
     </nav>
-    <p>A gente ensina. Se faltar tempo, a gente faz.</p>
+    <p>Você toca a empresa. A gente toca o marketing.</p>
   </dialog>
 )}
 <style>
@@ -61,5 +61,5 @@ const aqui = Astro.url.pathname.replace(/\/$/, '');
   @keyframes desce { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
   @keyframes sobe { from { opacity: 0; transform: translateY(24px); } }
   @media (max-width: 400px) { .pedir { font-size: .92rem; padding-inline: 1em; } .barra { gap: 10px; } .marca { width: 100px; } }
-  @media (min-width: 1000px) { .menu { display: flex; } .abre { display: none; } .marca { width: 150px; } }
+  @media (min-width: 1080px) { .menu { display: flex; } .abre { display: none; } .marca { width: 150px; } }
 </style>

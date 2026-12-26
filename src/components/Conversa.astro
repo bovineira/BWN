@@ -1,0 +1,24 @@
+---
+/* Conversa ilustrativa: sem nome, número ou depoimento de cliente. */
+---
+<figure class="conversa" aria-label="Exemplo de conversa em uma comunidade de clientes: a marca mostra uma novidade, faz uma enquete e uma cliente pede para reservar">
+  <figcaption>Exemplo de conversa</figcaption>
+  <div class="msg marca" data-entra><b>Sua marca</b>Chegou novidade. Vocês veem antes de todo mundo.</div>
+  <div class="msg gente" data-entra style="--i:3">Quero! Separa um para mim.</div>
+  <div class="msg marca enquete" data-entra style="--i:6"><b>Sua marca</b>Qual volta semana que vem?<span><i style="--v:.82"></i>O de sempre</span><span><i style="--v:.46"></i>O novo</span></div>
+  <div class="msg gente curta" data-entra style="--i:9">Os dois!</div>
+</figure>
+<style>
+  .conversa { display: grid; gap: clamp(12px, 1.3vw, 22px); padding: 34px var(--lado); width: 100%; }
+  figcaption { font-size: 1rem; font-weight: 500; justify-self: center; margin-bottom: 4px; }
+  .msg { max-width: 82%; padding: .95em 1.2em 1.05em; font-size: clamp(1.17rem, 1.75vw, 1.9rem); font-weight: 700; line-height: 1.22; letter-spacing: -.025em; border-radius: 1.25em; box-shadow: 0 26px 40px -18px rgb(1 2 50 / .55); }
+  .marca { background: var(--creme); color: var(--ultramar); justify-self: start; border-bottom-left-radius: .25em; }
+  .gente { background: var(--azul); color: var(--creme); justify-self: end; border-bottom-right-radius: .25em; }
+  b { display: block; font-size: 1rem; letter-spacing: -.01em; margin-bottom: .25em; font-weight: 600; }
+  .enquete { width: 76%; }
+  span { display: block; font-size: 1.0625rem; font-weight: 600; letter-spacing: -.01em; margin-top: 14px; }
+  i { display: block; height: 12px; border: 2px solid var(--ultramar); border-radius: 99px; margin-bottom: 5px; background: linear-gradient(var(--azul), var(--azul)) 0 0 / calc(var(--v) * 100%) 100% no-repeat; }
+  :global(.anima) .vai i { animation: vota 900ms 700ms var(--sai) both; }
+  @keyframes vota { from { background-size: 0 100%; } }
+  @media (min-width: 900px) { .conversa { padding-inline: 0; max-width: min(620px, 92%); margin-inline: auto 0; } }
+</style>

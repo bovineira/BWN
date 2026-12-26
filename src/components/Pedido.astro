@@ -3,7 +3,7 @@ import { servicos, zap } from '../dados/site';
 import Seta from './Seta.astro';
 interface Props { marcado?: string; titulo?: string; nivel?: 'h1' | 'h2'; texto?: string }
 const { marcado, titulo = 'Conta o que você precisa.', nivel: N = 'h2', texto = 'Quatro respostas curtas. No fim, a conversa abre pronta no seu WhatsApp e você decide se envia.' } = Astro.props;
-const quero = [...servicos.map((s) => ({ id: s.id, nome: s.nome })), { id: 'nao-sei', nome: 'Ainda não sei' }];
+const quero = [...servicos.map((s) => ({ id: s.id, nome: s.nome })), { id: 'tudo', nome: 'Marketing completo' }, { id: 'nao-sei', nome: 'Ainda não sei' }];
 ---
 <div class="pedido" id="pedido">
   <N class="titulo">{titulo}</N>

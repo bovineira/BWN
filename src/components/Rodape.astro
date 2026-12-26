@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { servicos, site } from '../dados/site';
+import { servicos, site, zapGeral } from '../dados/site';
 interface Props { enxuto?: boolean }
 const { enxuto } = Astro.props;
 ---
@@ -9,9 +9,9 @@ const { enxuto } = Astro.props;
     {!enxuto && (
       <div class="colunas">
         <nav aria-label="Serviços"><h2>O que a gente faz</h2>{servicos.map((s) => <a href={s.href}>{s.nome}</a>)}</nav>
-        <nav aria-label="Aprender"><h2>Aprender</h2><a href="/aprender">Conteúdos</a><a href={site.instagram} rel="noopener">Instagram</a></nav>
-        <nav aria-label="Aplicativos"><h2>Aplicativos próprios</h2><a href="/bwnlabs">BWN Labs</a><a href="/bovireportads">BoviReportAds</a></nav>
-        <nav aria-label="Contato"><h2>Contato</h2><a href="/contato">Falar com a BWN</a><a href="/privacidade">Privacidade</a></nav>
+        <nav aria-label="A BWN"><h2>A BWN</h2><a href="/#como-funciona">Como funciona</a><a href="/#trabalhos">Trabalhos</a><a href="/#duvidas">Perguntas</a></nav>
+        <nav aria-label="Redes"><h2>Redes</h2><a href={site.instagram} rel="noopener">Instagram</a></nav>
+        <nav aria-label="Contato"><h2>Contato</h2><a href={zapGeral} target="_blank" rel="noopener" data-local="rodape">WhatsApp</a><a href="/contato">Formulário</a><a href="/privacidade">Privacidade</a></nav>
       </div>
     )}
     <p class="fim"><span>BWN. Salvador, Bahia, para todo o Brasil.</span>{enxuto && <a href="/privacidade">Privacidade</a>}<button type="button" data-cookies>Preferências de cookies</button></p>

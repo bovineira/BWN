@@ -5,23 +5,23 @@ import Contato from '../components/Contato.astro';
 import Seta from '../components/Seta.astro';
 import deNovo from '../assets/de-novo.png';
 const contas = [
-  ['Ela se repete?', 'Se acontece toda semana e quase sempre do mesmo jeito, é candidata. Se cada vez é um caso, ainda é trabalho de gente.'],
-  ['Dá para escrever a regra?', 'Explique a tarefa em cinco linhas para alguém novo. Se a pessoa conseguiria fazer, um agente também tem chance.'],
-  ['O que acontece se errar?', 'Se o erro é fácil de ver e de desfazer, dá para começar. Se mexe com dinheiro ou contrato, uma pessoa aprova antes.'],
+  ['Você posta quando sobra tempo.', 'Some por duas semanas, volta com três posts no mesmo dia. Quem segue nem percebe que você voltou.'],
+  ['Você impulsiona e torce.', 'O botão azul gastou a verba. Vieram curtidas, mas ninguém sabe dizer se veio cliente.'],
+  ['O contato chega e esfria.', 'A mensagem ficou para depois do almoço, depois para amanhã. A pessoa já comprou em outro lugar.'],
 ];
 ---
-<Base titulo="Fazendo a mesma tarefa de novo?" descricao="Três perguntas para saber se vale a pena passar uma tarefa repetida para a IA. Se valer, a gente monta." foraDaBusca enxuto>
+<Base titulo="Seu marketing parou de novo?" descricao="Post na correria, anúncio no escuro, contato sem resposta. A BWN assume o seu marketing e faz ele andar toda semana." foraDaBusca enxuto>
   <section class="abre ultramar" data-tom="ultramar"><div class="miolo">
-    <div class="txt"><h1>Exportou, copiou, colou. <span class="faixa" data-faixa>De novo.</span></h1><p class="lead">Três perguntas dizem se essa tarefa pode sair da sua mão. Leia aqui mesmo, leva um minuto.</p>
-    <div class="acoes"><a class="botao" href="#perguntas" data-evento="cta_de_novo_ler">Ver as três perguntas <Seta /></a><a class="botao vazado" href="#pedido" data-evento="cta_de_novo_pedir">Já quero ajuda</a></div></div>
+    <div class="txt"><h1>Seu marketing parou. <span class="faixa" data-faixa>De novo.</span></h1><p class="lead">Não é falta de vontade. É falta de braço. A BWN assume anúncio, conteúdo, comunidade e site para o marketing andar toda semana.</p>
+    <div class="acoes"><a class="botao" href="#pedido" data-evento="cta_de_novo_pedir">Quero contratar <Seta /></a><a class="botao vazado" href="#perguntas" data-evento="cta_de_novo_ler">É o meu caso?</a></div></div>
     <div class="cena"><Picture src={deNovo} alt="Letras gigantes formam De novo, cercadas de trabalhadores em miniatura que exportam, copiam e colam papéis" widths={[480, 760, 1060]} sizes="(max-width: 899px) 100vw, 56vw" formats={['avif', 'webp']} quality={82} loading="eager" fetchpriority="high" /></div>
   </div></section>
   <section class="contas creme" data-tom="creme" id="perguntas"><div class="miolo">
-    <h2>Vale passar para a IA?</h2>
+    <h2>Você se reconhece?</h2>
     <ol>{contas.map(([p, r]) => <li><h3>{p}</h3><p>{r}</p></li>)}</ol>
-    <div class="veredito"><p class="lead"><b>Três respostas boas?</b> Dá para testar com uma tarefa só, começando com o agente apenas lendo e sugerindo. <b>Alguma ficou em dúvida?</b> Conta para a gente. Se não compensar, a gente diz.</p><a class="botao" href="#pedido" data-evento="cta_de_novo_pedir">Contar minha tarefa <Seta /></a></div>
+    <div class="veredito"><p class="lead"><b>Uma já basta para começar.</b> A gente olha o que trava mais, propõe por escrito e só começa depois do seu ok. Dá para contratar uma parte ou o marketing completo.</p><a class="botao" href="#pedido" data-evento="cta_de_novo_pedir">Quero contratar <Seta /></a></div>
   </div></section>
-  <Contato marcado="agentes" titulo="Qual tarefa você não quer mais fazer?" />
+  <Contato marcado="tudo" titulo="Vamos fazer andar?" />
 </Base>
 <style>
   .abre { overflow: clip; } .abre .miolo { display: grid; gap: 20px 3vw; align-items: center; padding-top: 118px; padding-bottom: 40px; }

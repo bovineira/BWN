@@ -45,7 +45,7 @@
     },
     {
       "source": "/midia",
-      "destination": "/",
+      "destination": "/trafego-pago",
       "permanent": false
     },
     {
