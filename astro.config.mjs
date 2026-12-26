@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // Páginas de anúncio, obrigado e bio ficam fora da busca.
-const foraDaBusca = ['/obrigado', '/links', '/de-novo'];
+const foraDaBusca = ['/obrigado', '/links', '/de-novo', '/apresentacao-comercial'];
 
 export default defineConfig({
   site: 'https://www.bwnmidia.com',

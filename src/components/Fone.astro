@@ -1,0 +1,6 @@
+---
+import { Picture } from 'astro:assets';
+interface Props { src: ImageMetadata; alt: string; class?: string; ja?: boolean }
+const { src, alt, class: c, ja } = Astro.props;
+---
+<Picture class:list={['fone', c]} src={src} alt={alt} widths={[360, 620, 1000]} sizes="(max-width: 899px) 60vw, 30vw" formats={['webp']} quality={88} loading={ja ? 'eager' : 'lazy'} />

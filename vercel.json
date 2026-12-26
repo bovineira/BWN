@@ -72,11 +72,6 @@
       "source": "/agenda-delivery",
       "destination": "/",
       "permanent": false
-    },
-    {
-      "source": "/apresentacao-comercial",
-      "destination": "/",
-      "permanent": false
     }
   ]
 }
