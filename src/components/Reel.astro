@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import capa from '../assets/reel-capa.png';
+---
+<figure class="reel" data-video>
+  <Image src={capa} alt="" widths={[360, 540]} sizes="360px" class="capa" />
+  <video src="/video/reel.mp4" muted loop playsinline preload="none" width="540" height="960" aria-label="Trecho de um Reel da BWN sobre rótulo de IA no Instagram, com legenda e animação"></video>
+  <button type="button" aria-label="Tocar vídeo"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path class="pausa" d="M8 5V19M16 5V19"/><path class="toca" d="M8 5L19 12L8 19Z" stroke-linejoin="round"/></svg></button>
+</figure>
+<style>
+  .reel { position: relative; width: min(74vw, 46svh, 400px); min-width: 230px; aspect-ratio: 9/16; margin: auto; border-radius: 34px; overflow: hidden; border: 8px solid var(--creme); background: var(--ultramar); transform: rotate(3deg); box-shadow: 0 50px 70px -20px rgb(1 2 50 / .6); }
+  .reel :global(.capa), video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .parado video { opacity: 0; }
+  button { position: absolute; right: 14px; top: 14px; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--creme); color: var(--ultramar); display: grid; place-items: center; cursor: pointer; }
+  button svg { width: 24px; }
+  .toca, .parado .pausa { display: none; } .parado .toca { display: block; }
+  @media (min-width: 900px) { .reel { width: min(28vw, 42svh, 440px); } }
+</style>

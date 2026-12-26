@@ -1,0 +1,34 @@
+---
+import Logo from './Logo.astro';
+import { servicos, site } from '../dados/site';
+interface Props { enxuto?: boolean }
+const { enxuto } = Astro.props;
+---
+<footer class="rodape ultramar" data-tom="ultramar">
+  <div class="miolo">
+    {!enxuto && (
+      <div class="colunas">
+        <nav aria-label="Serviços"><h2>O que a gente faz</h2>{servicos.map((s) => <a href={s.href}>{s.nome}</a>)}</nav>
+        <nav aria-label="Aprender"><h2>Aprender</h2><a href="/aprender">Conteúdos</a><a href={site.instagram} rel="noopener">Instagram</a></nav>
+        <nav aria-label="Aplicativos"><h2>Aplicativos próprios</h2><a href="/bwnlabs">BWN Labs</a><a href="/bovireportads">BoviReportAds</a></nav>
+        <nav aria-label="Contato"><h2>Contato</h2><a href="/contato">Falar com a BWN</a><a href="/privacidade">Privacidade</a></nav>
+      </div>
+    )}
+    <p class="fim"><span>BWN. Salvador, Bahia, para todo o Brasil.</span>{enxuto && <a href="/privacidade">Privacidade</a>}<button type="button" data-cookies>Preferências de cookies</button></p>
+  </div>
+  {!enxuto && <div class="assina"><Logo desenha titulo="BWN" /></div>}
+</footer>
+<style>
+  .rodape { padding-top: clamp(56px, 7vw, 112px); overflow: hidden; }
+  .colunas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px 24px; margin-bottom: 56px; }
+  nav h2 { font-size: 1.0625rem; letter-spacing: -.01em; line-height: 1.3; margin-bottom: 8px; }
+  nav a { display: block; width: fit-content; min-height: 44px; padding: 9px 0; text-decoration-thickness: 0; text-underline-offset: 5px; text-decoration-color: transparent; transition: text-decoration-color var(--rapido); }
+  nav a:hover { text-decoration: underline 2px; }
+  .fim { display: flex; flex-wrap: wrap; gap: 6px 28px; align-items: center; font-size: 1rem; padding-block: 20px; }
+  .fim span { margin-right: auto; }
+  .fim button { background: none; border: 0; padding: 11px 0; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+  .fim a { padding: 11px 0; }
+  .assina { padding: 0 0 clamp(18px, 3vw, 48px); width: 104%; margin-left: -2%; }
+  .assina :global(svg) { width: 100%; }
+  @media (min-width: 900px) { .colunas { grid-template-columns: repeat(4, 1fr); } }
+</style>

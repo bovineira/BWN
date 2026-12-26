@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import perguntas from '../assets/posts/perguntas-do-cliente-A.png';
+import mcp from '../assets/posts/mcp-marketing-01.png';
+import balanca from '../assets/posts/google-ads-x-ga4-01.png';
+import nota from '../assets/posts/nota-lead-validade-01.png';
+import dez from '../assets/posts/visitante.png';
+import bom from '../assets/posts/bom-resultado-ia-B-aprovacao.png';
+import ga4 from '../assets/posts/ga4-A-triade.png';
+import cinco from '../assets/posts/fundamentos-v2-01.png';
+import cadeiras from '../assets/posts/lead-scoring-01.png';
+const pecas = [
+  [perguntas, 'Mulher num balcão azul segura um telefone vermelho. Título: peça à IA as perguntas do seu cliente'],
+  [mcp, 'Letras MCP gigantes com trabalhadores em miniatura e um cabo vermelho'],
+  [nota, 'Colagem de uma mulher com pregador vermelho no nariz e uma caixa de leite com a nota 92'],
+  [dez, 'Mão segurando um celular na frente de um 10s gigante'],
+  [balanca, 'Duas balanças com o mesmo pacote vermelho marcando 150 e 120'],
+  [ga4, 'Gaveteiro azul com uma gaveta vermelha aberta na frente das letras GA4'],
+  [bom, 'Papéis de um lado e carimbos do outro; uma mão segura o carimbo vermelho de aprovação'],
+  [cadeiras, 'Uma poltrona azul de diretor e uma cadeira vermelha de analista'],
+  [cinco, 'Escada de blocos de madeira de API até Agentes'],
+] as const;
+---
+<section class="trabalhos creme" data-tom="creme" id="trabalhos">
+  <div class="miolo cima">
+    <h2>Tudo isto saiu daqui.</h2>
+    <div class="lado"><p class="lead">Peças da própria BWN. A ideia é nossa, a imagem é feita com IA e a revisão é de gente.</p>
+    <div class="setas"><button type="button" data-volta aria-label="Peças anteriores"><svg viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M27 9.2L2 8M9.5 1.5L2 8L8.5 14.8"/></svg></button><button type="button" data-vai aria-label="Próximas peças"><svg viewBox="0 0 28 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M1 9.2L26 8M18.5 1.5L26 8L19.5 14.8"/></svg></button></div></div>
+  </div>
+  <ul class="trilho" data-trilho tabindex="0" aria-label="Peças feitas pela BWN">
+    {pecas.map(([src, alt]) => <li><Image src={src} alt={alt} widths={[320, 480, 720]} sizes="(max-width: 899px) 74vw, 27vw" quality={78} /></li>)}
+  </ul>
+  <slot />
+</section>
+<style>
+  .trabalhos { padding-block: var(--ar); overflow: clip; }
+  .cima { display: grid; gap: 28px; margin-bottom: clamp(32px, 4vw, 64px); }
+  .setas { display: none; gap: 10px; }
+  .setas button { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--ultramar); background: none; display: grid; place-items: center; cursor: pointer; transition: background var(--rapido), color var(--rapido), transform var(--rapido) var(--sai); }
+  .setas button:hover { background: var(--ultramar); color: var(--creme); } .setas button:active { transform: scale(.94); }
+  .setas svg { width: 26px; }
+  .trilho { display: flex; gap: clamp(12px, 1.4vw, 24px); overflow-x: auto; scroll-snap-type: x proximity; padding: 0 var(--lado); scroll-padding-inline: var(--lado); scrollbar-width: none; cursor: grab; user-select: none; }
+  .trilho::-webkit-scrollbar { display: none; }
+  .trilho:global(.arrasta) { scroll-snap-type: none; cursor: grabbing; }
+  li { flex: 0 0 clamp(250px, 27vw, 480px); scroll-snap-align: start; border-radius: 18px; overflow: hidden; }
+  li :global(img) { width: 100%; aspect-ratio: 4/5; object-fit: cover; transition: transform var(--lento) var(--sai); }
+  @media (hover: hover) { li:hover :global(img) { transform: scale(1.025); } }
+  @media (max-width: 899px) { li { flex-basis: 74vw; } }
+  @media (min-width: 900px) { .cima { grid-template-columns: 6fr 5fr; align-items: end; } .lado { display: flex; gap: 32px; align-items: end; justify-content: space-between; } .setas { display: flex; } }
+</style>

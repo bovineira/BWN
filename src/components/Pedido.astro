@@ -1,0 +1,54 @@
+---
+import { servicos, zap } from '../dados/site';
+import Seta from './Seta.astro';
+interface Props { marcado?: string; titulo?: string; nivel?: 'h1' | 'h2'; texto?: string }
+const { marcado, titulo = 'Conta o que você precisa.', nivel: N = 'h2', texto = 'Quatro respostas curtas. No fim, a conversa abre pronta no seu WhatsApp e você decide se envia.' } = Astro.props;
+const quero = [...servicos.map((s) => ({ id: s.id, nome: s.nome })), { id: 'nao-sei', nome: 'Ainda não sei' }];
+---
+<div class="pedido" id="pedido">
+  <N class="titulo">{titulo}</N>
+  <p class="lead">{texto}</p>
+  <form data-pedido novalidate>
+    <fieldset data-campo="quero" data-obrigatorio="Escolha uma opção.">
+      <legend>O que você quer resolver?</legend>
+      <div class="fichas">{quero.map((q) => <label><input type="radio" name="quero" value={q.nome} data-id={q.id} checked={q.id === marcado} required aria-describedby="e-quero" /><span>{q.nome}</span></label>)}</div>
+      <p class="erro" id="e-quero" role="alert" hidden></p>
+    </fieldset>
+    <fieldset data-campo="prazo">
+      <legend>Para quando? <small>(opcional)</small></legend>
+      <div class="fichas">{['Este mês', 'Em até 3 meses', 'Só pesquisando'].map((p) => <label><input type="radio" name="prazo" value={p} /><span>{p}</span></label>)}</div>
+      <p class="erro" hidden></p>
+    </fieldset>
+    <div class="dupla">
+      <div data-campo="nome" data-obrigatorio="Escreva seu nome."><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="given-name" maxlength="60" required aria-describedby="e-nome" /><p class="erro" id="e-nome" role="alert" hidden></p></div>
+      <div data-campo="negocio"><label for="negocio">Nome ou @ do negócio <small>(opcional)</small></label><input id="negocio" name="negocio" autocomplete="organization" maxlength="80" /><p class="erro" hidden></p></div>
+    </div>
+    <button class="botao" type="submit">Abrir conversa no WhatsApp <Seta /></button>
+    <p class="nota">Este site não guarda suas respostas. Elas vão só na mensagem que você enviar. <a href="/privacidade">Privacidade</a></p>
+  </form>
+  <p class="direto">Prefere escrever do seu jeito? <a class="risco" href={zap('Oi, BWN! Vim pelo site e quero conversar.')} target="_blank" rel="noopener" data-local="pedido">Chamar direto no WhatsApp</a></p>
+</div>
+<style>
+  .pedido { scroll-margin-top: 96px; }
+  .titulo { font-size: var(--t-grande); }
+  .lead { margin-top: 20px; }
+  form { display: grid; gap: 30px; margin-top: 40px; }
+  legend, .dupla label { font-weight: 600; font-size: 1.125rem; margin-bottom: 12px; padding: 0; display: block; }
+  small { font-size: 1em; font-weight: 400; }
+  .fichas { display: flex; flex-wrap: wrap; gap: 10px; }
+  .fichas label { position: relative; }
+  .fichas input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+  .fichas span { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.2em; border: 2px solid var(--texto); border-radius: 99px; font-weight: 500; transition: background var(--rapido), color var(--rapido), transform var(--rapido) var(--sai); }
+  .fichas input:checked + span { background: var(--texto); color: var(--fundo); }
+  .fichas input:focus-visible + span { outline: 3px solid var(--texto); outline-offset: 4px; }
+  .fichas input:active + span { transform: scale(.96); }
+  .dupla { display: grid; gap: 28px; }
+  .dupla label { margin-bottom: 2px; }
+  .dupla input { width: 100%; height: 56px; background: none; border: 0; border-bottom: 3px solid var(--texto); border-radius: 0; padding: 0; font-size: 1.35rem; outline-offset: 6px; }
+  .erro { margin-top: 10px; font-weight: 600; } .erro::before { content: '↑ '; }
+  .botao { justify-self: start; margin-top: 6px; }
+  .nota { max-width: 34em; font-size: 1rem; }
+  .direto { margin-top: 34px; font-size: 1.0625rem; } .direto a { padding-block: 8px 5px; }
+  @media (min-width: 700px) { .dupla { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .botao { width: 100%; justify-self: stretch; padding-inline: 1em; } }
+</style>

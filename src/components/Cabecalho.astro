@@ -1,0 +1,65 @@
+---
+import Logo from './Logo.astro';
+import Seta from './Seta.astro';
+import { servicos } from '../dados/site';
+interface Props { enxuto?: boolean }
+const { enxuto } = Astro.props;
+const links = [...servicos.map((s) => ({ href: s.href, nome: s.nome })), { href: '/aprender', nome: 'Aprender' }];
+const aqui = Astro.url.pathname.replace(/\/$/, '');
+---
+<header class="cabeca" data-cabeca>
+  <div class="barra">
+    <a class="marca" href="/" aria-label="BWN, início"><Logo /></a>
+    {!enxuto && (
+      <nav class="menu" aria-label="Principal">
+        {links.map((l) => <a href={l.href} aria-current={aqui === l.href ? 'page' : undefined}>{l.nome}</a>)}
+      </nav>
+    )}
+    <a class="pedir" href={enxuto ? '#pedido' : '/contato'} data-evento="cta_cabecalho">Falar com a BWN</a>
+    {!enxuto && <button class="abre" type="button" data-abre-menu aria-haspopup="dialog"><span class="so-leitor">Abrir menu</span><svg viewBox="0 0 32 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M1 5L31 3"/><path d="M1 17L22 15.5"/></svg></button>}
+  </div>
+  <span class="progresso" aria-hidden="true"><i data-progresso></i></span>
+</header>
+{!enxuto && (
+  <dialog class="gaveta ultramar" data-gaveta aria-label="Menu">
+    <div class="topo"><a href="/" aria-label="BWN, início"><Logo desenha /></a><button type="button" data-fecha-menu><span class="so-leitor">Fechar menu</span><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 5L24 23M23 4L5 24"/></svg></button></div>
+    <nav aria-label="Menu completo">
+      {[...links, { href: '/contato', nome: 'Contato' }].map((l, i) => <a href={l.href} style={`--i:${i}`} aria-current={aqui === l.href ? 'page' : undefined}><span>{l.nome}</span><Seta /></a>)}
+    </nav>
+    <p>A gente ensina. Se faltar tempo, a gente faz.</p>
+  </dialog>
+)}
+<style>
+  .cabeca { position: fixed; inset: 0 0 auto; z-index: 50; color: var(--creme); --f: var(--ultramar); transition: transform var(--medio) var(--sai), color var(--rapido); }
+  .cabeca::before { content: ''; position: absolute; inset: 0; background: var(--f); opacity: 0; transition: opacity var(--rapido), background var(--rapido); }
+  .cabeca:global(.solto)::before { opacity: 1; }
+  .cabeca:global(.sobre-creme) { color: var(--ultramar); --f: var(--creme); }
+  .cabeca:global(.some):not(:focus-within) { transform: translateY(calc(-100% + 4px)); }
+  .barra { position: relative; display: flex; align-items: center; gap: 28px; padding: 14px var(--lado); max-width: 1760px; margin: auto; }
+  .marca { display: block; width: 116px; padding: 12px 0; margin-right: auto; }
+  .marca :global(svg) { stroke-width: 40; }
+  .menu { display: none; gap: 26px; }
+  .menu a { text-decoration: none; font-size: 1rem; font-weight: 500; padding: 12px 0; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 0 2px no-repeat; transition: background-size var(--medio) var(--sai); }
+  .menu a:hover, .menu a[aria-current] { background-size: 100% 2px; }
+  .pedir { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.15em; border-radius: 99px; background: currentColor; font-weight: 600; font-size: .98rem; text-decoration: none; white-space: nowrap; transition: transform var(--rapido) var(--sai); }
+  .pedir { background: var(--creme); color: var(--ultramar); }
+  .sobre-creme .pedir { background: var(--ultramar); color: var(--creme); }
+  .pedir:active { transform: scale(.96); }
+  .abre, .gaveta button { background: none; border: 0; width: 48px; height: 48px; display: grid; place-items: center; cursor: pointer; margin-right: -10px; }
+  .abre svg { width: 32px; }
+  .progresso { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; overflow: hidden; }
+  .progresso i { position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left; }
+  .gaveta { width: 100%; max-width: none; height: 100dvh; max-height: none; border: 0; padding: 14px var(--lado) 28px; margin: 0; }
+  .gaveta[open] { display: flex; flex-direction: column; animation: desce 420ms var(--sai); }
+  .gaveta::backdrop { background: transparent; }
+  .gaveta .topo { display: flex; justify-content: space-between; align-items: center; }
+  .gaveta .topo a { width: 150px; }
+  .gaveta button svg { width: 28px; }
+  .gaveta nav { margin-block: auto; display: grid; }
+  .gaveta nav a { display: flex; justify-content: space-between; align-items: center; min-height: 64px; font-size: clamp(2rem, 9.5vw, 3.4rem); font-weight: 700; letter-spacing: -.04em; line-height: 1; text-decoration: none; padding: 10px 0; animation: sobe 520ms var(--sai) both; animation-delay: calc(90ms + var(--i) * 45ms); }
+  .gaveta nav a :global(svg) { width: 34px; }
+  @keyframes desce { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  @keyframes sobe { from { opacity: 0; transform: translateY(24px); } }
+  @media (max-width: 400px) { .pedir { font-size: .92rem; padding-inline: 1em; } .barra { gap: 10px; } .marca { width: 100px; } }
+  @media (min-width: 1000px) { .menu { display: flex; } .abre { display: none; } .marca { width: 150px; } }
+</style>

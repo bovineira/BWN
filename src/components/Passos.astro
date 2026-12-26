@@ -1,0 +1,24 @@
+---
+import Fio from './Fio.astro';
+const passos = [
+  ['Você conta', 'O que vende, para quem e o que está travando. Por mensagem ou chamada.'],
+  ['A gente propõe', 'Uma proposta por escrito, com o que entra, o que não entra, prazo e valor.'],
+  ['Sai a primeira versão', 'A IA acelera o rascunho. Uma pessoa dirige, corrige e dá o acabamento.'],
+  ['Você aprova', 'Nada vai ao ar sem o seu ok. Os arquivos ficam com você.'],
+];
+---
+<section class="passos creme" data-tom="creme" id="como-funciona">
+  <Fio pontos="-2,50 10,42 27,48 45,40 62,46 80,39 102,44" pontosCel="8,25 6.6,42 9,60 6.6,76 8,95" comCaneta />
+  <div class="miolo">
+    <h2>Do primeiro oi até ir ao ar.</h2>
+    <ol>{passos.map(([t, d]) => <li><h3>{t}</h3><p>{d}</p></li>)}</ol>
+  </div>
+</section>
+<style>
+  .passos { padding-block: var(--ar); overflow: clip; }
+  @media (max-width: 899px) { .passos :global([data-caneta]) { display: none; } }
+  h2 { max-width: 9em; }
+  li p { margin-top: 12px; max-width: 22em; font-size: 1.125rem; }
+  @media (max-width: 899px) { ol { margin-top: 56px; padding-left: 13vw; display: grid; gap: 48px; } }
+  @media (min-width: 900px) { ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3vw; margin-top: clamp(290px, 25vw, 440px); } li h3 { font-size: clamp(1.6rem, 2.3vw, 2.6rem); } }
+</style>

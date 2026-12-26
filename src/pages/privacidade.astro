@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../dados/site';
+---
+<Base titulo="Privacidade" descricao="O que o site da BWN guarda, para quê e como mudar a sua escolha.">
+  <section class="faixa-topo ultramar" data-tom="ultramar"><div class="miolo"><h1>Privacidade, sem letra miúda.</h1></div></section>
+  <section class="creme" data-tom="creme"><div class="miolo texto">
+    <h2>O formulário</h2><p>As respostas não são gravadas em nenhum servidor deste site. Elas viram uma mensagem no seu WhatsApp, que só chega à BWN se você apertar enviar. A cópia da mensagem fica no seu navegador até você fechar a aba. Depois do envio, usamos seus dados para responder e preparar a proposta.</p>
+    <h2>Cookies e medição</h2><p>As ferramentas de medição (Google Tag Manager e as que ele carrega, como Google Ads e Meta) só entram se você apertar “Aceitar”. Elas mostram quais páginas e anúncios trouxeram contato. Se você recusar, o site funciona igual.</p>
+    <h2>De onde você veio</h2><p>Se você chegar por um anúncio ou link identificado, o site guarda essa origem no seu navegador enquanto a aba estiver aberta. Com o seu aceite, guarda por até 90 dias. Um código curto com a origem vai no fim da mensagem do WhatsApp, e você pode apagar antes de enviar.</p>
+    <h2>Quem mais participa</h2><p>O site fica hospedado na Vercel, que registra dados técnicos de acesso, como o endereço IP. A conversa acontece no WhatsApp, da Meta, que tem as próprias regras.</p>
+    <h2>Seus direitos</h2><p>Você pode pedir para ver, corrigir ou apagar os dados que nos enviou. Escreva para <a href={`mailto:${site.emailPrivacidade}`}>{site.emailPrivacidade}</a>.</p>
+    <p><button class="botao" type="button" data-cookies>Mudar minha escolha de cookies</button></p>
+    <h2>Aplicativos</h2><p>Os aplicativos têm políticas próprias: <a href="/bwnlabs-politicas-de-privacidade">BWN Labs</a> e <a href="/bovireportads-politicas-de-privacidade">BoviReportAds</a>.</p>
+    <p>Atualizado em 26 de dezembro de 2026.</p>
+  </div></section>
+</Base>
+<style>.faixa-topo .miolo { padding-top: clamp(130px, 17vw, 240px); padding-bottom: 56px; } h1 { font-size: var(--t-grande); max-width: 10em; } .texto { padding-block: 72px 110px; } h2 { font-size: 1.8rem; margin: 1.6em 0 .5em; } h2:first-child { margin-top: 0; } .texto p { max-width: 40em; margin-bottom: 1em; overflow-wrap: anywhere; }</style>

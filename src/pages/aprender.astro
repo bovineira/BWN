@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Seta from '../components/Seta.astro';
+import { aulas } from '../dados/aulas';
+import { site } from '../dados/site';
+const fotos = import.meta.glob<{ default: ImageMetadata }>('../assets/aula/*.jpg', { eager: true });
+const foto = (id: string, n: number) => fotos[`../assets/aula/${id}-${String(n).padStart(2, '0')}.jpg`].default;
+---
+<Base titulo="Aprender IA aplicada ao marketing" descricao="Aulas curtas e abertas da BWN: o que entender antes de construir um agente, o que é MCP e como dar nota aos seus contatos. Sem cadastro.">
+  <section class="abre ultramar" data-tom="ultramar"><div class="miolo"><h1>Aprenda no seu tempo.</h1><div><p class="lead">Aulas curtas, abertas e sem cadastro. Passe os slides ou leia em texto. Depois, aplique uma coisa de cada vez.</p><nav aria-label="Aulas">{aulas.map((a) => <a href={`#${a.id}`}>{a.titulo}<Seta /></a>)}</nav></div></div></section>
+  {aulas.map((a, i) => (
+    <section class:list={['aula', i % 2 ? 'ultramar' : 'creme']} data-tom={i % 2 ? 'ultramar' : 'creme'} id={a.id}>
+      <div class="miolo cima"><h2>{a.titulo.split('USB-C').map((t, k) => <Fragment>{k > 0 && <span style="white-space:nowrap">USB-C</span>}{t}</Fragment>)}</h2><div><p class="lead">{a.resumo}</p><div class="setas"><button type="button" data-volta aria-label="Slides anteriores"><Seta /></button><button type="button" data-vai aria-label="Próximos slides"><Seta /></button></div></div></div>
+      <ul class="trilho" data-trilho tabindex="0" aria-label={`Slides: ${a.titulo}`}>{Array.from({ length: a.total }, (_, n) => <li><Image src={foto(a.id, n + 1)} alt={`Slide ${n + 1} de ${a.total}. O conteúdo está no texto abaixo.`} widths={[360, 540, 800]} sizes="(max-width: 899px) 82vw, 30vw" quality={78} loading="lazy" /></li>)}</ul>
+      <div class="miolo"><details><summary>Ler em texto<svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M2 14.5L26 13.5"/><path class="pe" d="M13.5 2L14.5 26"/></svg></summary><dl>{a.texto.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl></details>
+      <p class="faz">Entendeu, mas não tem tempo? <a class="risco" href={`/contato?quero=${a.servico}`} data-evento="cta_aula">A gente faz.</a></p></div>
+    </section>
+  ))}
+  <section class="segue ultramar" data-tom="ultramar"><div class="miolo"><h2>O próximo conteúdo sai no Instagram.</h2><a class="botao" href={site.instagram} target="_blank" rel="noopener" data-evento="instagram">Seguir {site.instagramArroba} <Seta /></a></div></section>
+</Base>
+<style>
+  .abre .miolo { display: grid; gap: 32px 5vw; padding-top: clamp(130px, 17vw, 240px); padding-bottom: clamp(56px, 7vw, 110px); }
+  h1 { font-size: var(--t-gigante); line-height: .9; }
+  nav { margin-top: 32px; } nav a { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 16px 0; border-top: 2px solid; text-decoration: none; font-weight: 600; line-height: 1.25; } nav a:last-child { border-bottom: 2px solid; } nav a :global(svg) { width: 26px; flex: none; transition: transform var(--medio) var(--sai); } nav a:hover :global(svg) { transform: translateX(5px); }
+  .aula { padding-block: clamp(72px, 9vw, 150px); overflow: clip; }
+  .cima { display: grid; gap: 22px 5vw; margin-bottom: clamp(28px, 4vw, 56px); } h2 { font-size: clamp(2.2rem, 4.6vw, 5rem); }
+  .setas { display: none; gap: 10px; margin-top: 24px; } .setas button { width: 56px; height: 56px; border: 2px solid; border-radius: 50%; background: none; display: grid; place-items: center; cursor: pointer; transition: transform var(--rapido) var(--sai), background var(--rapido), color var(--rapido); } .setas button:hover { background: var(--texto); color: var(--fundo); } .setas button:active { transform: scale(.94); } .setas :global(svg) { width: 26px; } .setas [data-volta] :global(svg) { rotate: 180deg; }
+  .trilho { display: flex; gap: clamp(10px, 1.2vw, 20px); overflow-x: auto; scroll-snap-type: x proximity; padding: 0 var(--lado); scroll-padding-inline: var(--lado); scrollbar-width: none; cursor: grab; user-select: none; } .trilho::-webkit-scrollbar { display: none; } .trilho:global(.arrasta) { scroll-snap-type: none; cursor: grabbing; }
+  .trilho li { flex: 0 0 clamp(270px, 30vw, 520px); scroll-snap-align: start; border-radius: 16px; overflow: hidden; } .trilho :global(img) { width: 100%; aspect-ratio: 4/5; }
+  .ultramar .trilho li, .creme .trilho li { outline: 2px solid var(--texto); outline-offset: -2px; }
+  details { margin-top: 36px; border-block: 2px solid; } summary { display: flex; justify-content: space-between; align-items: center; min-height: 64px; font-weight: 600; font-size: 1.25rem; cursor: pointer; list-style: none; } summary::-webkit-details-marker { display: none; } summary svg { width: 24px; transition: transform var(--medio) var(--sai); } details[open] svg { transform: rotate(180deg); } details[open] .pe { opacity: 0; }
+  dl { padding: 8px 0 32px; display: grid; gap: 22px 5vw; } dt { font-weight: 700; } dd { max-width: 36em; } .faz { margin-top: 28px; font-size: var(--t-lead); }
+  .segue { padding-block: var(--ar); } .segue .miolo { display: grid; gap: 36px; justify-items: start; } .segue h2 { max-width: 10em; font-size: var(--t-grande); }
+  @media (max-width: 899px) { .trilho li { flex-basis: 82vw; } }
+  @media (min-width: 900px) { .abre .miolo, .cima { grid-template-columns: 6fr 5fr; align-items: end; } .setas { display: flex; } dl { grid-template-columns: 1fr 1fr; } }
+</style>

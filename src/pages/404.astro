@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import Seta from '../components/Seta.astro';
+---
+<Base titulo="Página não encontrada" descricao="Este endereço não existe ou mudou." foraDaBusca>
+  <section class="nada ultramar" data-tom="ultramar"><div class="miolo"><h1>Este endereço não existe.</h1><p class="lead">Pode ter mudado com o site novo. Comece pela página inicial ou fale com a gente.</p><div class="acoes"><a class="botao" href="/">Ir para o início <Seta /></a><a class="botao vazado" href="/contato">Falar com a BWN</a></div></div></section>
+</Base>
+<style>.nada { min-height: 86svh; display: grid; align-items: end; } .miolo { padding-block: 140px 48px; } h1 { font-size: var(--t-gigante); line-height: .92; max-width: 8em; } .lead { margin: 28px 0 32px; }</style>

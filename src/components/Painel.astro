@@ -1,0 +1,42 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
+import type { Servico } from '../dados/site';
+import Seta from './Seta.astro';
+interface Props { s: Servico; img?: ImageMetadata; alt?: string; frase: string; borda?: boolean }
+const { s, img, alt = '', frase, borda } = Astro.props;
+---
+<i data-tom={s.tom} aria-hidden="true"></i>
+<section class:list={['painel', s.tom, borda && 'borda']} id={s.id}>
+  <div class="miolo">
+    <div class="texto">
+      <h2>{s.nome}</h2>
+      <p class="frase">{frase}</p>
+      <ul>{s.recebe.slice(0, 3).map((r) => <li>{r}</li>)}</ul>
+      <a class="botao" href={s.href} data-evento={`servico_${s.id}`}>Ver {s.nome.charAt(0).toLowerCase() + s.nome.slice(1)} <Seta /></a>
+    </div>
+    <div class:list={['cena', !img && 'inteira']}><slot>{img && <Picture src={img} alt={alt} widths={[480, 720, 1040]} sizes="(max-width: 899px) 100vw, 56vw" formats={['avif', 'webp']} quality={82} />}</slot></div>
+  </div>
+</section>
+<style>
+  i { display: block; height: 0; position: relative; top: calc(-1 * clamp(24px, 3vw, 48px)); }
+  .painel { overflow: clip; border-radius: clamp(24px, 3vw, 48px) clamp(24px, 3vw, 48px) 0 0; margin-top: calc(-1 * clamp(24px, 3vw, 48px)); }
+  .miolo { display: grid; gap: 20px; padding-block: clamp(64px, 9vw, 120px) 72px; align-items: center; }
+  h2 { font-size: var(--t-gigante); line-height: .86; letter-spacing: -.06em; position: relative; z-index: 1; }
+  .frase { font-size: var(--t-lead); line-height: 1.42; margin: 1.5em 0 1.2em; max-width: 27em; }
+  ul { margin-bottom: 32px; max-width: 34em; }
+  li { padding: 13px 0; border-top: 2px solid currentColor; font-weight: 500; }
+  li:last-child { border-bottom: 2px solid currentColor; }
+  .cena { min-width: 0; }
+  .cena :global(img) { width: 100%; }
+  .cena { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent), linear-gradient(transparent, #000 9%, #000 91%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .cena.inteira { -webkit-mask-image: none; mask-image: none; }
+  .borda .cena { -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%), linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%), linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+  @media (max-width: 899px) { .cena { margin-inline: calc(-1 * var(--lado)); order: -1; } .botao { width: 100%; } }
+  @media (min-width: 900px) {
+    .miolo { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4vw; min-height: 100svh; }
+    .borda .cena { margin-right: calc(-1 * var(--lado)); }
+  }
+  /* pilha: cada serviço para no topo e o próximo passa por cima. Rolagem nativa. */
+  @media (min-width: 900px) and (min-height: 700px) { .painel { position: sticky; top: 0; } }
+</style>

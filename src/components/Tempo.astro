@@ -1,0 +1,41 @@
+---
+import Fio from './Fio.astro';
+import Seta from './Seta.astro';
+---
+<section class="tempo creme" data-tom="creme">
+  <Fio pontos="95.5,-1 94,24 96.6,48 95.6,66" pontosCel="97,-1 96.6,30 97.6,55" ate="#tempo" />
+  <div class="miolo">
+    <h2>Quanto tempo você tem por semana para cuidar do marketing?</h2>
+    <div class="conta">
+      <p class="numero" aria-hidden="true"><b data-tempo-numero>0</b><span data-tempo-unidade>horas por semana</span></p>
+      <div class="respostas" aria-live="polite">
+        <div data-resposta="faz"><h3>Então deixa com a gente.</h3><p class="lead">Você conta o que precisa, aprova antes de ir ao ar e volta a tocar a empresa.</p><a class="botao" href="/contato" data-evento="cta_fazer">Quero que façam <Seta /></a></div>
+        <div data-resposta="meio" hidden><h3>Aprenda uma coisa por vez.</h3><p class="lead">Comece por um conteúdo curto e aplique. O que for urgente, a gente faz enquanto isso.</p><div class="acoes"><a class="botao" href="/aprender" data-evento="cta_aprender">Ver conteúdos <Seta /></a><a class="botao vazado" href="/contato" data-evento="cta_fazer">Passar o urgente</a></div></div>
+        <div data-resposta="ensina" hidden><h3>Dá para fazer em casa.</h3><p class="lead">O passo a passo está aberto, de graça. Se um dia o tempo acabar, você já sabe quem chamar.</p><a class="botao" href="/aprender" data-evento="cta_aprender">Quero aprender <Seta /></a></div>
+      </div>
+    </div>
+    <label class="so-leitor" for="tempo">Horas por semana para o marketing</label>
+    <input id="tempo" type="range" min="0" max="10" step="1" value="0" data-tempo />
+    <p class="pontas" aria-hidden="true"><span>Nenhuma</span><span>10 horas</span></p>
+  </div>
+</section>
+<style>
+  .tempo { padding-block: clamp(80px, 9vw, 150px) clamp(56px, 6vw, 100px); }
+  h2 { max-width: 13em; padding-right: 4vw; }
+  .conta { display: grid; gap: 28px 5vw; align-items: end; margin-top: clamp(32px, 3.4vw, 60px); }
+  .numero { color: var(--azul); font-weight: 700; line-height: .74; letter-spacing: -.07em; font-size: clamp(9rem, min(20vw, 38svh), 22rem); font-variant-numeric: tabular-nums; }
+  .numero span { display: block; font-size: var(--t-lead); letter-spacing: -.01em; line-height: 1.2; margin-top: 1.4em; color: var(--ultramar); font-weight: 500; }
+  .respostas { min-height: 262px; }
+  .respostas h3 { font-size: clamp(2rem, 3.6vw, 3.8rem); }
+  .respostas .lead { margin: 18px 0 28px; }
+  :global(.anima) .respostas > div { animation: troca 460ms var(--sai); }
+  @keyframes troca { from { opacity: 0; transform: translateX(28px); } }
+  input { --p: 0; -webkit-appearance: none; appearance: none; width: 100%; height: 60px; margin: clamp(28px, 4vw, 56px) 0 0; background: linear-gradient(var(--ultramar), var(--ultramar)) center / 100% var(--traco) no-repeat; cursor: grab; display: block; border-radius: 0; }
+  input:active { cursor: grabbing; }
+  input::-webkit-slider-thumb { -webkit-appearance: none; width: 52px; height: 52px; border-radius: 50%; background: var(--azul); border: 7px solid var(--creme); box-shadow: 0 0 0 4px var(--ultramar); transition: transform var(--rapido) var(--sai); }
+  input::-moz-range-thumb { width: 40px; height: 40px; border-radius: 50%; background: var(--azul); border: 7px solid var(--creme); box-shadow: 0 0 0 4px var(--ultramar); }
+  input:hover::-webkit-slider-thumb { transform: scale(1.08); }
+  .pontas { display: flex; justify-content: space-between; font-weight: 500; }
+  @media (min-width: 900px) { .conta { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .respostas { min-height: 260px; display: grid; align-items: end; padding-right: 5vw; } }
+  @media (max-width: 899px) { .tempo .miolo { padding-right: calc(var(--lado) + 12px); } .numero { display: flex; align-items: end; gap: 16px; font-size: 9.5rem; } .numero span { font-size: 1.15rem; margin: 0 0 .1em; } .respostas { min-height: 310px; } }
+</style>

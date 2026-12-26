@@ -1,0 +1,16 @@
+---
+import { getImage } from 'astro:assets';
+import caneta from '../assets/caneta.png';
+interface Props { pontos: string; pontosCel?: string; de?: string; ate?: string; inicio?: 'topo'; comCaneta?: boolean }
+const { pontos, pontosCel, de, ate, inicio, comCaneta } = Astro.props;
+const img = comCaneta ? await getImage({ src: caneta, width: 524, format: 'webp', quality: 86 }) : null;
+---
+<svg class:list={['fio', comCaneta && 'com-caneta']} aria-hidden="true" data-fio={pontos} data-fio-cel={pontosCel} data-de={de} data-ate={ate} data-inicio={inicio}>
+  <path d="M0 0" />
+  {img && <g data-caneta style="opacity:0"><g class="corpo"><image href={img.src} x="-6" y="-9" width="524" height="320" /></g></g>}
+</svg>
+<style>
+  .corpo { transform: scale(calc(var(--caneta) / 524)); --caneta: 230; filter: drop-shadow(-6px 26px 14px rgb(1 2 50 / .45)); }
+  @media (max-width: 899px) { .corpo { --caneta: 128; } }
+  @media (min-width: 1700px) { .corpo { --caneta: 290; } }
+</style>

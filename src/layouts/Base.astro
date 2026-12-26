@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import fonte from '@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?url';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import Cookies from '../components/Cookies.astro';
+import { site, servicos } from '../dados/site';
+interface Props { titulo: string; descricao: string; foraDaBusca?: boolean; enxuto?: boolean; semMoldura?: boolean; esquema?: object }
+const { titulo, descricao, foraDaBusca, enxuto, semMoldura, esquema } = Astro.props;
+const caminho = Astro.url.pathname.replace(/(.)\/$/, '$1');
+const canonico = new URL(caminho, site.url).href;
+const cheio = caminho === '/' ? titulo : `${titulo} | BWN`;
+const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'BWN', url: site.url, logo: `${site.url}/marca/bwn-perfil.png`, image: `${site.url}/marca/compartilhar.jpg`, description: 'IA aplicada ao marketing: criativos, vídeos, sites e agentes de IA para pequenas e médias empresas.', address: { '@type': 'PostalAddress', addressLocality: 'Salvador', addressRegion: 'BA', addressCountry: 'BR' }, areaServed: 'BR', sameAs: [site.instagram], knowsAbout: servicos.map((s) => s.nome) };
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{cheio}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonico} />
+    {foraDaBusca && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#06089E" />
+    <link rel="icon" href="/marca/icone.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/marca/bwn-perfil.png" />
+    <meta property="og:type" content="website" /><meta property="og:locale" content="pt_BR" /><meta property="og:site_name" content="BWN" />
+    <meta property="og:title" content={cheio} /><meta property="og:description" content={descricao} /><meta property="og:url" content={canonico} />
+    <meta property="og:image" content={`${site.url}/marca/compartilhar.jpg`} /><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /><meta property="og:image:alt" content="Logo da BWN escrita por uma caneta vermelha sobre fundo azul" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href={fonte} as="font" type="font/woff2" crossorigin />
+    <script is:inline>if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('anima');setTimeout(function(){if(!window.__bwn)document.documentElement.classList.remove('anima')},4000)}</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(esquema ? [org, esquema] : org)} />
+  </head>
+  <body data-gtm={site.gtm} data-zap={site.whatsapp}>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    {!semMoldura && <Cabecalho enxuto={enxuto} />}
+    <main id="conteudo" tabindex="-1"><slot /></main>
+    {!semMoldura && <Rodape enxuto={enxuto} />}
+    <Cookies />
+    <script>import '../scripts/site.ts';</script>
+  </body>
+</html>
+<style is:global>main:focus { outline: none; }</style>

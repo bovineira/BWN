@@ -1,28 +1,21 @@
 {
-  "name": "bwn-formulario",
-  "version": "1.0.0",
+  "name": "bwn-site",
+  "version": "2.0.0",
+  "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "dev": "astro dev --port 3004",
+    "build": "astro build",
+    "local": "astro build && node scripts/servir.mjs 3004",
+    "test": "node testes/enderecos.mjs"
   },
   "dependencies": {
-    "date-fns": "^4.1.0",
-    "framer-motion": "^10.16.16",
-    "lucide-react": "^0.294.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-router-dom": "^7.12.0"
-  },
-  "devDependencies": {
-    "@types/react": "^18.2.43",
-    "@types/react-dom": "^18.2.17",
-    "@vitejs/plugin-react": "^4.2.1",
-    "autoprefixer": "^10.4.16",
-    "postcss": "^8.4.32",
-    "sharp": "^0.34.5",
-    "tailwindcss": "^3.3.6",
-    "vite": "^5.0.8"
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/schibsted-grotesk": "^6.0.0",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6"
   }
 }

@@ -1,0 +1,21 @@
+---
+interface Props { itens: { p: string; r: string }[]; titulo?: string }
+const { itens, titulo = 'Perguntas de quem está decidindo' } = Astro.props;
+---
+<div class="faq">
+  <h2>{titulo}</h2>
+  <div>{itens.map((i) => <details><summary><span>{i.p}</span><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M2 14.5L26 13.5"/><path class="pe" d="M13.5 2L14.5 26"/></svg></summary><p>{i.r}</p></details>)}</div>
+</div>
+<style>
+  .faq { display: grid; gap: 40px 5vw; }
+  h2 { font-size: clamp(2.2rem, 4.4vw, 4.6rem); }
+  details { border-top: 2px solid currentColor; } details:last-child { border-bottom: 2px solid currentColor; }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 0; font-size: clamp(1.2rem, 1.6vw, 1.6rem); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  svg { width: 24px; flex: none; transition: transform var(--medio) var(--sai); } .pe { transition: opacity var(--rapido); }
+  details[open] svg { transform: rotate(180deg); } details[open] .pe { opacity: 0; }
+  details p { padding: 0 60px 28px 0; max-width: 40em; }
+  :global(.anima) details[open] p { animation: abre 420ms var(--sai); }
+  @keyframes abre { from { opacity: 0; transform: translateY(-12px); } }
+  @media (min-width: 1000px) { .faq { grid-template-columns: 5fr 7fr; } h2 { position: sticky; top: 120px; align-self: start; } }
+</style>

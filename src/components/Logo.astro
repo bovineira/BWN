@@ -1,0 +1,9 @@
+---
+import { TRACOS, ESPESSURA } from '../dados/logo';
+interface Props { class?: string; titulo?: string; desenha?: boolean }
+const { class: c, titulo, desenha } = Astro.props;
+---
+<svg class:list={['logo', c]} viewBox="0 0 1995 439" fill="none" stroke="currentColor" stroke-width={ESPESSURA} stroke-linejoin="round" role={titulo ? 'img' : undefined} aria-hidden={titulo ? undefined : 'true'} data-desenha={desenha ? '' : undefined}>
+  {titulo && <title>{titulo}</title>}
+  {TRACOS.map((d) => <path d={d} pathLength="1" />)}
+</svg>

@@ -1,13 +1,9 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "framework": "vite",
+  "framework": "astro",
   "installCommand": "npm install",
   "rewrites": [
-    {
-      "source": "/apresentacao-comercial",
-      "destination": "/apresentacao-comercial/index.html"
-    },
     {
       "source": "/bovireportads",
       "destination": "/bovireportads/index.html"
@@ -33,8 +29,54 @@
       "destination": "/bwnlabs/termos.html"
     },
     {
-      "source": "/((?!.*\\..*).*)",
-      "destination": "/index.html"
+      "source": "/form-delivery",
+      "destination": "/form-delivery/index.html"
+    },
+    {
+      "source": "/form-clinica",
+      "destination": "/form-clinica/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/agencia",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/midia",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/linktree",
+      "destination": "/links",
+      "permanent": false
+    },
+    {
+      "source": "/delivery",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/saude",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/imobiliario",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/agenda-delivery",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/apresentacao-comercial",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }
